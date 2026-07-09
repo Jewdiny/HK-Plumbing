@@ -1,0 +1,87 @@
+---
+layout: base.njk
+navKey: projects
+title: "Plumbing Projects in Dallas–Fort Worth | HK Plumbing"
+description: "Commercial plumbing projects by HK Plumbing across Dallas–Fort Worth — banks, fire stations, schools, dealerships, restaurants and more."
+---
+
+{% set filters = [
+  { "slug": "all", "name": "All" },
+  { "slug": "automotive", "name": "Automotive" },
+  { "slug": "public-safety", "name": "Public Safety" },
+  { "slug": "banking", "name": "Banking & Finance" },
+  { "slug": "hospitality", "name": "Hospitality" },
+  { "slug": "education", "name": "Education" },
+  { "slug": "retail", "name": "Commercial & Retail" },
+  { "slug": "healthcare", "name": "Healthcare & Community" }
+] %}
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <span class="eyebrow" style="color:#7cc4f7">Recent Work</span>
+    <h1>Completed Projects Across Dallas–Fort Worth</h1>
+    <p class="lead">A look at commercial plumbing projects HK Plumbing has delivered across North Texas — built to last, plumbed to perform. Tap any project to view it larger.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Start Your Project</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="center" style="margin-bottom:28px">Recent Commercial Plumbing Projects Across DFW</h2>
+    <div class="filters">
+      {% for f in filters %}
+      <button class="filter{% if f.slug == 'all' %} active{% endif %}" data-filter="{{ f.slug }}">{{ f.name }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="grid" id="grid">
+      {% for p in projects %}
+      <article class="card reveal" tabindex="0" role="button" aria-label="View {{ p.name }}"
+        data-category="{{ p.categorySlug }}"
+        data-img="{{ ('/assets/img/projects/' + p.image) | url }}"
+        data-title="{{ p.name }}"
+        data-location="{{ p.city }}"
+        data-cat-label="{{ p.category }}">
+        <div class="card-media"><span class="chip">{{ p.category }}</span><img src="/assets/img/projects/{{ p.image }}" alt="{{ p.name }} — {{ p.category }} plumbing project in {{ p.city }}" loading="lazy" width="600" height="400"></div>
+        <div class="card-body"><h3>{{ p.name }}</h3><span class="card-loc">{% icon "pin" %}{{ p.city }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="no-results" id="noResults">No projects match that filter.</p>
+  </div>
+</section>
+
+<section class="section section--navy cta-band">
+  <div class="container">
+    <h2>Planning a Commercial Build? Put HK Plumbing on Your Team.</h2>
+    <p class="lead" style="margin-inline:auto;max-width:60ch">From fire stations to restaurants, we deliver plumbing that performs. Let's talk about your project.</p>
+    <div style="margin-top:24px">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+  <div class="lb-inner">
+    <div class="lb-figure"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-bar">
+      <div class="lb-meta">
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub">{% icon "pin" %}<span id="lbLoc"></span> · <span id="lbCat"></span></div>
+      </div>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev" aria-label="Previous project">&#8249;</button>
+        <span class="lb-counter" id="lbCounter"></span>
+        <button class="lb-btn" id="lbNext" aria-label="Next project">&#8250;</button>
+        <button class="lb-btn" id="lbClose" aria-label="Close">&#10005;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include "partials/contact-section.njk" %}

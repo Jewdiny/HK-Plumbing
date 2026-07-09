@@ -1,0 +1,44 @@
+---
+layout: base.njk
+navKey: locations
+title: "Service Areas Across Dallas–Fort Worth | HK Plumbing"
+description: "HK Plumbing serves Fort Worth, Dallas, Haltom City, Arlington, Burleson & DFW with licensed commercial & residential plumbing. Call (817) 439-9157."
+permalink: /locations/
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <span class="eyebrow" style="color:#7cc4f7">Service Areas</span>
+    <h1>Licensed Plumbers Across Dallas–Fort Worth</h1>
+    <p class="lead">From our home base in Haltom City, HK Plumbing serves businesses and homeowners throughout the DFW metroplex. Find your city below — or just give us a call.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/emergency.njk" %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Where We Work</span>
+      <h2>Cities We Serve</h2>
+      <p class="lead-muted">Licensed commercial &amp; residential plumbing with fast response across North Texas.</p>
+    </div>
+    <div class="svc-grid">
+      {% for c in cities %}
+      <article class="svc-card reveal" data-delay="{{ loop.index0 % 3 }}">
+        <span class="icon-badge">{% icon "pin" %}</span>
+        <h3>{{ c.name }}, TX</h3>
+        <p>Commercial &amp; residential plumbing, water heaters, drains, leaks and 24/7 emergency service in {{ c.name }}.</p>
+        <a class="svc-link" href="/locations/{{ c.slug }}/">{{ c.name }} plumber {% icon "arrow" %}</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="lead-muted center" style="margin-top:32px">Also serving Willow Park, Rockwall, Granbury and the wider DFW metroplex. <a href="/contact/">Ask about your area →</a></p>
+  </div>
+</section>
+
+{% include "partials/contact-section.njk" %}

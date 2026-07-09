@@ -1,0 +1,87 @@
+---
+layout: base.njk
+navKey: locations
+schemaType: city
+pagination:
+  data: cities
+  size: 1
+  alias: city
+permalink: "/locations/{{ city.slug }}/"
+eleventyComputed:
+  title: "{{ city.title | safe }}"
+  description: "{{ city.metaDescription | safe }}"
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/locations/">Service Areas</a><span class="sep">/</span>{{ city.name }}</nav>
+    <span class="eyebrow" style="color:#7cc4f7">Service Area</span>
+    <h1>Plumber in {{ city.name }}, TX</h1>
+    <p class="lead">Licensed commercial &amp; residential plumbing in {{ city.name }} — repairs, water heaters, drains, leaks, gas &amp; water lines, and 24/7 emergency service.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/emergency.njk" %}
+
+<section class="section">
+  <div class="container split">
+    <div class="split-text reveal">
+      <span class="eyebrow">HK Plumbing in {{ city.name }}</span>
+      <h2>Your Local {{ city.name }} Plumbing Team</h2>
+      <p>{{ city.intro }}</p>
+      <p>Whether it's an urgent repair, a new water heater, or a full commercial build, our licensed team brings fast response and quality workmanship to {{ city.name }} and the surrounding DFW metroplex.</p>
+      <a class="btn btn-primary" href="/contact/">Request {{ city.name }} Service</a>
+    </div>
+    <div class="split-media reveal" data-delay="1">
+      <img src="/assets/img/dallas-skyline.jpg" alt="HK Plumbing serving {{ city.name }} and the Dallas–Fort Worth metroplex" width="800" height="600" loading="lazy" decoding="async">
+      <div class="float-stat"><div class="n">24/7</div><div class="t">Emergency in {{ city.name }}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Services in {{ city.name }}</span>
+      <h2>What We Do in {{ city.name }}</h2>
+    </div>
+    <div class="svc-grid">
+      {% for s in services %}{% if loop.index <= 6 %}
+      <article class="svc-card reveal" data-delay="{{ loop.index0 % 3 }}">
+        <span class="icon-badge">{% icon s.icon %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.short }}</p>
+        <a class="svc-link" href="/services/{{ s.slug }}/">Learn more {% icon "arrow" %}</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set nearby = [] %}
+{% for p in projects %}{% if p.slug in city.nearbyProjects %}{% set _ = nearby.push(p) %}{% endif %}{% endfor %}
+{% if nearby.length %}
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Nearby Work</span>
+      <h2>Projects Near {{ city.name }}</h2>
+    </div>
+    <div class="grid">
+      {% for p in nearby %}
+      <a class="card reveal" data-delay="{{ loop.index0 % 3 }}" href="/projects/">
+        <div class="card-media"><span class="chip">{{ p.category }}</span><img src="/assets/img/projects/{{ p.image }}" alt="{{ p.name }} — plumbing project in {{ p.city }}" loading="lazy" width="600" height="400"></div>
+        <div class="card-body"><h3>{{ p.name }}</h3><span class="card-loc">{% icon "pin" %}{{ p.city }}</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set contactHeading = "Get a Free Quote in " + city.name %}
+{% include "partials/contact-section.njk" %}

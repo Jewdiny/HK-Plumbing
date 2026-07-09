@@ -1,0 +1,35 @@
+---
+layout: base.njk
+navKey: contact
+title: "Contact HK Plumbing — Free DFW Quote | (817) 439-9157"
+description: "Free quote on commercial or residential plumbing across Fort Worth, Dallas & DFW. Call (817) 439-9157, or (817) 991-8355 for 24/7 emergencies."
+faqSchema: true
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <span class="eyebrow" style="color:#7cc4f7">Get In Touch</span>
+    <h1>Contact HK Plumbing</h1>
+    <p class="lead">Free quotes, fast scheduling and 24/7 emergency service across Fort Worth, Dallas and the DFW metroplex. Call us or send a quick request below.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-accent btn-lg" href="tel:{{ site.emergencyHref }}">{% icon "alert" %} 24/7 Emergency</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/contact-section.njk" %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+      {% for f in faqs %}
+      <details {% if loop.first %}open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

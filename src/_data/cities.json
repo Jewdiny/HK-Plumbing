@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "fort-worth",
+    "name": "Fort Worth",
+    "keyword": "plumber in Fort Worth TX",
+    "title": "Plumber in Fort Worth, TX | HK Plumbing",
+    "metaDescription": "Licensed Fort Worth plumber for commercial, residential & new construction. Water heaters, drains, leaks, gas lines + 24/7 emergency. Call (817) 439-9157.",
+    "intro": "Fort Worth is home turf for HK Plumbing. From downtown commercial build-outs to neighborhood repairs, our licensed team has kept Fort Worth businesses and homeowners flowing for 17+ years — including work at Fort Worth Harley-Davidson, Worthington National Bank and Fire Station No. 43.",
+    "nearbyProjects": ["fort-worth-harley-davidson", "worthington-national-bank", "fort-worth-fire-station-43"]
+  },
+  {
+    "slug": "dallas",
+    "name": "Dallas",
+    "keyword": "plumber in Dallas TX",
+    "title": "Plumber in Dallas, TX | HK Plumbing",
+    "metaDescription": "Licensed Dallas plumber for commercial, residential & new construction. Repairs, water heaters, leak detection + 24/7 service. Call (817) 439-9157.",
+    "intro": "HK Plumbing serves Dallas and the wider metroplex with the same licensed, do-it-right service our Fort Worth clients rely on. Our Dallas-area work includes American National Bank & Trust, Kiddie Academy and Indian Motorcycle Dallas.",
+    "nearbyProjects": ["american-national-bank-dallas", "kiddie-academy-dallas", "indian-motorcycle-dallas"]
+  },
+  {
+    "slug": "haltom-city",
+    "name": "Haltom City",
+    "keyword": "plumber in Haltom City TX",
+    "title": "Plumber in Haltom City, TX | HK Plumbing",
+    "metaDescription": "Locally owned Haltom City plumber — commercial & residential repairs, water heaters, drains, leaks & 24/7 emergency. Call (817) 439-9157.",
+    "intro": "Haltom City is our home — HK Plumbing is headquartered right here at 6520 Midway Rd. That means fast response times and a team that genuinely knows the area, for everything from emergency repairs to commercial installations.",
+    "nearbyProjects": ["worthington-national-bank", "fort-worth-harley-davidson"]
+  },
+  {
+    "slug": "arlington",
+    "name": "Arlington",
+    "keyword": "plumber in Arlington TX",
+    "title": "Plumber in Arlington, TX | HK Plumbing",
+    "metaDescription": "Licensed Arlington plumber for homes and businesses — repairs, water heaters, leak detection, gas lines + 24/7 emergency service. Call (817) 439-9157.",
+    "intro": "From commercial facilities to family homes, HK Plumbing brings licensed, dependable plumbing to Arlington. Our team has delivered community projects here including the Arlington Life Shelter.",
+    "nearbyProjects": ["arlington-life-shelter"]
+  },
+  {
+    "slug": "burleson",
+    "name": "Burleson",
+    "keyword": "plumber in Burleson TX",
+    "title": "Plumber in Burleson, TX | HK Plumbing",
+    "metaDescription": "Licensed Burleson plumber for commercial, residential & new construction. Water heaters, drains, leaks, gas lines + 24/7 emergency. Call (817) 439-9157.",
+    "intro": "HK Plumbing serves Burleson with fast, professional plumbing for businesses and homeowners alike — including public-safety work at Burleson Fire Station No. 1. Whatever the job, we get it done right the first time.",
+    "nearbyProjects": ["burleson-fire-station-1"]
+  },
+  {
+    "slug": "roanoke",
+    "name": "Roanoke",
+    "keyword": "plumber in Roanoke TX",
+    "title": "Plumber in Roanoke, TX | HK Plumbing",
+    "metaDescription": "Licensed Roanoke plumber for homes and businesses — repairs, water heaters, leak detection, gas & water lines + 24/7 emergency. Call (817) 439-9157.",
+    "intro": "HK Plumbing extends its licensed commercial and residential service to Roanoke, where our work includes American National Bank & Trust. Expect quick response and quality workmanship on every visit.",
+    "nearbyProjects": ["american-national-bank-roanoke"]
+  }
+]

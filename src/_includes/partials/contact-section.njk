@@ -1,0 +1,41 @@
+<section class="section section--alt" id="contact">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>{{ contactHeading or "Get a Free Quote from HK Plumbing" }}</h2>
+      <p class="lead-muted">Send us your details and a skilled expert will reach out as soon as possible. For urgent issues, call us directly — we answer 24/7.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Talk to a Plumber</h3>
+        <p>Have a question or a project in mind? We're happy to guide you and provide the support you need across the DFW metroplex.</p>
+        <ul class="contact-list">
+          <li><span class="ci-ico">{% icon "phone" %}</span><div><div class="ci-label">Call / Free Quote</div><a class="ci-value" href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></div></li>
+          <li><span class="ci-ico">{% icon "alert" %}</span><div><div class="ci-label">24/7 Emergency</div><a class="ci-value" href="tel:{{ site.emergencyHref }}">{{ site.emergencyPhone }}</a></div></li>
+          <li><span class="ci-ico">{% icon "pin" %}</span><div><div class="ci-label">Visit / Mail</div><a class="ci-value" href="{{ site.mapUrl }}" target="_blank" rel="noopener">{{ site.address.street }}, {{ site.address.city }}, {{ site.address.region }} {{ site.address.zip }}</a></div></li>
+          <li><span class="ci-ico">{% icon "facebook" %}</span><div><div class="ci-label">Follow</div><a class="ci-value" href="{{ site.facebook }}" target="_blank" rel="noopener">facebook.com/fortworthplumbing</a></div></li>
+        </ul>
+      </div>
+      <div class="form-card reveal" data-delay="1">
+        <h3>Request a Callback</h3>
+        <p class="sub">Send your phone number and we'll call you back as soon as possible.</p>
+        <div class="form-success" id="formSuccess"></div>
+        <form id="quoteForm" action="{{ site.formAction }}" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New website lead — HK Plumbing">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="{{ site.url }}/contact/">
+          <div class="field-row">
+            <div class="field"><label for="cf-name">Name *</label><input id="cf-name" name="name" type="text" required autocomplete="name"></div>
+            <div class="field"><label for="cf-phone">Phone *</label><input id="cf-phone" name="phone" type="tel" required autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="cf-msg">How can we help?</label><textarea id="cf-msg" name="message" placeholder="Tell us about your project or plumbing issue…"></textarea></div>
+          <div class="form-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-lg" type="submit">Send Request</button>
+          <p class="form-note">Prefer to talk now? Call <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

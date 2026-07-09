@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or (site.name + " | Commercial & Residential Plumbers in Dallas–Fort Worth") }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ (ogImage or site.ogImage) | absUrl(site.url) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HK Plumbing — Commercial & Residential Plumbing, Fort Worth & DFW">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ (ogImage or site.ogImage) | absUrl(site.url) }}">
+
+  {% if navKey == "home" %}<link rel="preload" as="image" href="/assets/img/dallas-skyline.jpg" fetchpriority="high">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  {% include "partials/schema.njk" %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="tb-left">
+        <a href="{{ site.mapUrl }}" target="_blank" rel="noopener">{% icon "pin" %} {{ site.address.street }}, {{ site.address.city }}, {{ site.address.region }} {{ site.address.zip }}</a>
+      </div>
+      <div class="tb-right">
+        <a href="tel:{{ site.phoneHref }}">{% icon "phone" %} {{ site.phone }}</a>
+        <a href="{{ site.facebook }}" target="_blank" rel="noopener">{% icon "facebook" %} Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / nav -->
+  <header class="site-header" id="siteHeader">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="/">
+        <img src="/assets/img/hk-logo.png" alt="HK Plumbing — Fort Worth, Texas" width="120" height="46">
+        <span class="brand-text">HK Plumbing<small>Dallas · Fort Worth</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" {% if navKey == "home" %}class="active"{% endif %}>Home</a></li>
+        <li><a href="/services/" {% if navKey == "services" %}class="active"{% endif %}>Services</a></li>
+        <li><a href="/commercial/" {% if navKey == "commercial" %}class="active"{% endif %}>Commercial</a></li>
+        <li><a href="/new-construction/" {% if navKey == "new-construction" %}class="active"{% endif %}>New Construction</a></li>
+        <li><a href="/projects/" {% if navKey == "projects" %}class="active"{% endif %}>Projects</a></li>
+        <li><a href="/contact/" {% if navKey == "contact" %}class="active"{% endif %}>Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:{{ site.phoneHref }}">{% icon "phone" %}<span class="nav-phone-label">{{ site.phone }}</span></a>
+        <a class="btn btn-primary" href="/contact/">Free Quote</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/hk-logo.png" alt="HK Plumbing" width="120" height="48" loading="lazy" decoding="async">
+        <p>Professional commercial &amp; residential plumbing for Fort Worth, Dallas and the surrounding DFW metroplex — installations, repairs, replacements and maintenance, done right the first time.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li>{% icon "pin" %}<a href="{{ site.mapUrl }}" target="_blank" rel="noopener">{{ site.address.street }},<br>{{ site.address.city }}, {{ site.address.region }} {{ site.address.zip }}</a></li>
+          <li>{% icon "phone" %}<a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
+          <li>{% icon "alert" %}<a href="tel:{{ site.emergencyHref }}">{{ site.emergencyPhone }} · 24/7 Emergency</a></li>
+          <li>{% icon "facebook" %}<a href="{{ site.facebook }}" target="_blank" rel="noopener">Follow us on Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer-services">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/commercial/">Commercial Plumbing</a></li>
+          <li><a href="/new-construction/">New Construction</a></li>
+          {% for s in services %}<li><a href="/services/{{ s.slug }}/">{{ s.navName }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; {% year %} HK Plumbing · Licensed · Local · Trusted · Serving Dallas–Fort Worth</span>
+      <a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  {% if navKey == "projects" %}<script src="/assets/js/projects.js"></script>{% endif %}
+</body>
+</html>

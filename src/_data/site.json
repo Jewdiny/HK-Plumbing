@@ -1,0 +1,37 @@
+{
+  "name": "HK Plumbing",
+  "legalName": "HK Plumbing",
+  "url": "https://hkplumbingdfw.com",
+  "tagline": "The Plumbing Team Dallas–Fort Worth Builds On.",
+  "description": "Licensed commercial & residential plumbing across Fort Worth, Dallas and the DFW metroplex — installations, repairs, leak detection, water heaters and 24/7 emergency service.",
+  "phone": "(817) 439-9157",
+  "phoneHref": "+18174399157",
+  "emergencyPhone": "(817) 991-8355",
+  "emergencyHref": "+18179918355",
+  "email": "matt.kirkwood@hkplumbingdfw.com",
+  "formEndpoint": "https://formsubmit.co/ajax/matt.kirkwood@hkplumbingdfw.com",
+  "formAction": "https://formsubmit.co/matt.kirkwood@hkplumbingdfw.com",
+  "address": {
+    "street": "6520 Midway Rd",
+    "city": "Haltom City",
+    "region": "TX",
+    "zip": "76117",
+    "country": "US"
+  },
+  "geo": { "lat": 32.7996, "lng": -97.2691 },
+  "mapUrl": "https://maps.google.com/?q=6520+Midway+Rd,+Haltom+City,+TX+76117",
+  "facebook": "https://www.facebook.com/fortworthplumbing/",
+  "social": ["https://www.facebook.com/fortworthplumbing/"],
+  "areaServed": ["Fort Worth", "Dallas", "Haltom City", "Arlington", "Burleson", "Roanoke", "Willow Park", "Rockwall", "Granbury"],
+  "stats": [
+    { "num": "17+", "label": "Years in Business" },
+    { "num": "1,000+", "label": "Projects Completed" },
+    { "num": "5★", "label": "Service Rating" },
+    { "num": "10+", "label": "Trained Staff" }
+  ],
+  "hoursNote": "24/7 Emergency Service",
+  "hours": [
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59" }
+  ],
+  "ogImage": "/assets/img/og-default.jpg"
+}

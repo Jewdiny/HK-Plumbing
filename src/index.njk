@@ -1,0 +1,131 @@
+---
+layout: base.njk
+navKey: home
+title: "Fort Worth Plumber — Commercial & Residential | HK Plumbing"
+description: "Licensed commercial & residential plumbing across Fort Worth, Dallas & DFW — repairs, leak detection, water heaters & 24/7 emergency. Call (817) 439-9157."
+faqSchema: true
+---
+
+<section class="hero hero--photo">
+  <div class="hero-bg"><img src="/assets/img/dallas-skyline.jpg" alt="Downtown Dallas, Texas skyline at dusk" width="1600" height="900" fetchpriority="high"></div>
+  <div class="container">
+    <span class="eyebrow" style="color:#7cc4f7">Commercial &amp; Residential Plumbing</span>
+    <h1>Commercial &amp; Residential Plumbers in Fort Worth &amp; DFW</h1>
+    <p class="lead">The plumbing team Dallas–Fort Worth builds on — licensed, local and trusted for 17+ years. From new construction and commercial build-outs to repairs, leak detection and water heaters, HK Plumbing gets it done right the first time.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/projects/">View Our Work</a>
+    </div>
+    <div class="badges">
+      <span class="badge">{% icon "shield" %} Licensed &amp; Insured</span>
+      <span class="badge">{% icon "clock" %} 24/7 Emergency Service</span>
+      <span class="badge">{% icon "pin" %} Locally Owned in Haltom City</span>
+    </div>
+    <div class="stats">
+      {% for s in site.stats %}<div class="stat"><span class="num">{{ s.num }}</span><span class="lbl">{{ s.label }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/emergency.njk" %}
+
+<!-- About -->
+<section class="section">
+  <div class="container split">
+    <div class="split-media reveal">
+      <img src="/assets/img/projects/worthington-national-bank.jpg" alt="Worthington National Bank — commercial plumbing project by HK Plumbing in Fort Worth" width="800" height="600" loading="lazy" decoding="async">
+      <div class="float-stat"><div class="n">17+ yrs</div><div class="t">Serving the DFW metroplex</div></div>
+    </div>
+    <div class="split-text reveal" data-delay="1">
+      <span class="eyebrow">About HK Plumbing</span>
+      <h2>Professional Plumbers Serving Fort Worth &amp; Dallas</h2>
+      <p>HK Plumbing provides professional plumbing services for both commercial and residential properties throughout Fort Worth and the surrounding DFW metroplex. Our team of highly skilled, licensed plumbers handles installations, repairs, replacements and maintenance for any plumbing system or fixture.</p>
+      <p>Our experience and expertise let us deliver only the highest-quality work — with quick response times and fair, affordable rates. We take pride in every job and stand behind our results.</p>
+      <ul class="feature-list">
+        <li><strong>Certified &amp; licensed company</strong> — fully licensed and insured technicians.</li>
+        <li><strong>Best-in-class plumbing service</strong> — quick response and quality workmanship.</li>
+        <li><strong>Locally owned &amp; operated</strong> — your neighbors, right here in Haltom City.</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/contact/">Get a Free Quote</a>
+        <a class="btn btn-outline" href="/services/">Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">What We Do</span>
+      <h2>Superior Plumbing Services, Done Right</h2>
+      <p class="lead-muted">From a single fixture to a full commercial build, our licensed team covers the full range of plumbing needs across Dallas–Fort Worth.</p>
+    </div>
+    <div class="svc-grid">
+      {% for s in services %}{% if loop.index <= 6 %}
+      <article class="svc-card reveal" data-delay="{{ loop.index0 % 3 }}">
+        <span class="icon-badge">{% icon s.icon %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.short }}</p>
+        <a class="svc-link" href="/services/{{ s.slug }}/">Learn more {% icon "arrow" %}</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="center" style="margin-top:38px"><a class="btn btn-outline" href="/services/">View All Services</a></div>
+  </div>
+</section>
+
+<!-- Why choose us -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Why HK Plumbing</span>
+      <h2>Why DFW Businesses &amp; Homeowners Choose Us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><span class="icon-badge">{% icon "shield" %}</span><div><h3>Licensed &amp; Insured</h3><p>Every technician is fully licensed and insured, working to strict safety standards on every project.</p></div></div>
+      <div class="why-item reveal" data-delay="1"><span class="icon-badge">{% icon "bolt" %}</span><div><h3>Fast Response Times</h3><p>We prioritize quick arrivals and efficient service to minimize downtime and water damage.</p></div></div>
+      <div class="why-item reveal" data-delay="2"><span class="icon-badge">{% icon "pin" %}</span><div><h3>Local &amp; Trusted</h3><p>A locally owned Haltom City company that knows the DFW metroplex inside and out.</p></div></div>
+      <div class="why-item reveal" data-delay="3"><span class="icon-badge">{% icon "star" %}</span><div><h3>Quality Workmanship</h3><p>High-quality materials and proven techniques mean durable results that last — guaranteed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured projects -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Recent Work</span>
+      <h2>Trusted on Projects Across North Texas</h2>
+      <p class="lead-muted">Fire stations, banks, schools, dealerships and restaurants — a few of the buildings we've helped bring online.</p>
+    </div>
+    <div class="grid">
+      {% for p in projects %}{% if p.featured %}
+      <a class="card reveal" data-delay="{{ loop.index0 % 3 }}" href="/projects/">
+        <div class="card-media"><span class="chip">{{ p.category }}</span><img src="/assets/img/projects/{{ p.image }}" alt="{{ p.name }} — {{ p.category }} plumbing project in {{ p.city }}" loading="lazy" width="600" height="400"></div>
+        <div class="card-body"><h3>{{ p.name }}</h3><span class="card-loc">{% icon "pin" %}{{ p.city }}</span></div>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="center" style="margin-top:38px"><a class="btn btn-primary" href="/projects/">View Projects</a></div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">How It Works</span>
+      <h2>Simple, Straightforward Service</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-bar"></div><h3>Call or Request</h3><p>Reach out by phone or send your number and we'll call you back as soon as possible.</p></div>
+      <div class="step reveal" data-delay="1"><div class="step-bar"></div><h3>Free Assessment</h3><p>We assess the issue, explain your options clearly and provide an upfront, fair quote.</p></div>
+      <div class="step reveal" data-delay="2"><div class="step-bar"></div><h3>Expert Work</h3><p>Our licensed team completes the job efficiently using quality materials and tools.</p></div>
+      <div class="step reveal" data-delay="3"><div class="step-bar"></div><h3>Peace of Mind</h3><p>We stand behind our work and offer ongoing support to keep things flowing.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/contact-section.njk" %}

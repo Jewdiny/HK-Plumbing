@@ -1,0 +1,39 @@
+---
+layout: base.njk
+navKey: ""
+title: "Page Not Found (404) | HK Plumbing"
+description: "The page you were looking for couldn't be found. Explore HK Plumbing's services or contact us for fast, licensed plumbing across Fort Worth & DFW."
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container" style="text-align:center">
+    <span class="eyebrow" style="color:#7cc4f7">Error 404</span>
+    <h1 style="margin-inline:auto">We Couldn't Find That Page</h1>
+    <p class="lead" style="margin-inline:auto;max-width:60ch">The page may have moved or no longer exists. Let's get you back on track — explore our services, or reach out and we'll help right away.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary btn-lg" href="/">Back to Home</a>
+      <a class="btn btn-ghost btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Popular Pages</span>
+      <h2>Where Would You Like to Go?</h2>
+    </div>
+    <div class="svc-grid">
+      {% for s in services %}{% if loop.index <= 6 %}
+      <article class="svc-card">
+        <span class="icon-badge">{% icon s.icon %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.short }}</p>
+        <a class="svc-link" href="/services/{{ s.slug }}/">Learn more {% icon "arrow" %}</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+layout: base.njk
+navKey: services
+title: "Plumbing Services in Fort Worth & Dallas, TX | HK Plumbing"
+description: "Full-service Dallas–Fort Worth plumbing: water heaters, drain cleaning, leak detection, gas & water lines, repairs & 24/7 emergency. Call (817) 439-9157."
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <span class="eyebrow" style="color:#7cc4f7">What We Do</span>
+    <h1>Full-Service Plumbing for Home &amp; Business</h1>
+    <p class="lead">From quick repairs to full commercial build-outs, our licensed team covers every plumbing need across Fort Worth, Dallas and the DFW metroplex — with fast response and quality that lasts.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/emergency.njk" %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Core Services</span>
+      <h2>Solutions for All Your Plumbing Problems</h2>
+      <p class="lead-muted">Each service below has its own page with details — explore what you need, or call us and we'll point you the right way.</p>
+    </div>
+    <div class="svc-grid">
+      {% for s in services %}
+      <article class="svc-card reveal" data-delay="{{ loop.index0 % 3 }}">
+        <span class="icon-badge">{% icon s.icon %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.short }}</p>
+        <a class="svc-link" href="/services/{{ s.slug }}/">Learn more {% icon "arrow" %}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">More From HK Plumbing</span>
+      <h2>HK Plumbing Also Offers</h2>
+      <p class="lead-muted">Beyond our core services, our licensed team handles the everyday jobs that keep homes and businesses running.</p>
+    </div>
+    <div class="chips-row" style="justify-content:center">
+      <span class="tag">Plumbing Fixtures</span>
+      <span class="tag">Bathroom Leak Repair</span>
+      <span class="tag">Kitchen Sink Repair</span>
+      <span class="tag">Septic System Repair</span>
+      <span class="tag">Clogged Drain Removal</span>
+      <span class="tag">Plumbing Diagnostics</span>
+      <span class="tag"><a href="/commercial/">Commercial Plumbing</a></span>
+      <span class="tag"><a href="/new-construction/">New Construction</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy cta-band">
+  <div class="container">
+    <h2>Not sure which service you need?</h2>
+    <p class="lead" style="margin-inline:auto;max-width:60ch">Tell us what's going on and our team will diagnose it and recommend the right fix — with an upfront, fair quote.</p>
+    <div style="margin-top:24px">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Request a Callback</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/contact-section.njk" %}

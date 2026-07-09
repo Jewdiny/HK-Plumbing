@@ -1,0 +1,81 @@
+---
+layout: base.njk
+navKey: services
+schemaType: service
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "/services/{{ service.slug }}/"
+eleventyComputed:
+  title: "{{ service.title | safe }}"
+  description: "{{ service.metaDescription | safe }}"
+---
+
+<section class="hero hero--solid hero--compact">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/services/">Services</a><span class="sep">/</span>{{ service.name }}</nav>
+    <span class="eyebrow" style="color:#7cc4f7">Plumbing Service</span>
+    <h1>{{ service.name }} in Fort Worth &amp; DFW</h1>
+    <p class="lead">{{ service.short }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="tel:{{ site.phoneHref }}">{% icon "phone" %} Call {{ site.phone }}</a>
+      <a class="btn btn-ghost btn-lg" href="/contact/">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/emergency.njk" %}
+
+<section class="section">
+  <div class="container split">
+    <div class="split-text reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>{{ service.h2 }}</h2>
+      <p>{{ service.summary }}</p>
+      <ul class="feature-list">
+        {% for b in service.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      <a class="btn btn-primary" href="/contact/">Request a Free Quote</a>
+    </div>
+    <div class="split-media reveal" data-delay="1">
+      <img src="/assets/img/projects/worthington-national-bank.jpg" alt="HK Plumbing technicians on a commercial project in the DFW metroplex" width="800" height="600" loading="lazy" decoding="async">
+      <div class="float-stat"><div class="n">17+ yrs</div><div class="t">Licensed &amp; insured</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">Serving the Metroplex</span>
+      <h2>{{ service.name }} Across Dallas–Fort Worth</h2>
+      <p class="lead-muted">Fast, licensed service in your area — including these DFW communities.</p>
+    </div>
+    <div class="chips-row" style="justify-content:center">
+      {% for c in cities %}<span class="tag"><a href="/locations/{{ c.slug }}/">{{ c.name }}</a></span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center measure" style="margin-inline:auto">
+      <span class="eyebrow">More Services</span>
+      <h2>Explore Other Plumbing Services</h2>
+    </div>
+    <div class="svc-grid">
+      {% for s in services %}{% if s.slug != service.slug %}
+      <article class="svc-card reveal" data-delay="{{ loop.index0 % 3 }}">
+        <span class="icon-badge">{% icon s.icon %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.short }}</p>
+        <a class="svc-link" href="/services/{{ s.slug }}/">Learn more {% icon "arrow" %}</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set contactHeading = "Need " + service.name + "? Let's Help." %}
+{% include "partials/contact-section.njk" %}

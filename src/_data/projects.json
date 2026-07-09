@@ -1,0 +1,20 @@
+[
+  { "name": "Fort Worth Harley-Davidson", "slug": "fort-worth-harley-davidson", "category": "Automotive", "categorySlug": "automotive", "city": "Fort Worth, TX", "image": "fort-worth-harley-davidson.jpg", "featured": true },
+  { "name": "Burleson Fire Station No. 1", "slug": "burleson-fire-station-1", "category": "Public Safety", "categorySlug": "public-safety", "city": "Burleson, TX", "image": "burleson-fire-station-1.jpg", "featured": true },
+  { "name": "Parker County Brewing Co.", "slug": "parker-county-brewing", "category": "Hospitality", "categorySlug": "hospitality", "city": "Willow Park, TX", "image": "parker-county-brewing.jpg", "featured": true },
+  { "name": "Worthington National Bank", "slug": "worthington-national-bank", "category": "Banking & Finance", "categorySlug": "banking", "city": "Fort Worth, TX", "image": "worthington-national-bank.jpg" },
+  { "name": "Rockwall Volkswagen", "slug": "rockwall-volkswagen", "category": "Automotive", "categorySlug": "automotive", "city": "Rockwall, TX", "image": "rockwall-volkswagen.jpg" },
+  { "name": "Tarrant County Sheriff's Training Academy", "slug": "tarrant-county-sheriffs-academy", "category": "Public Safety", "categorySlug": "public-safety", "city": "Fort Worth, TX", "image": "tarrant-county-sheriffs-academy.jpg" },
+  { "name": "American National Bank & Trust", "slug": "american-national-bank-dallas", "category": "Banking & Finance", "categorySlug": "banking", "city": "Dallas, TX", "image": "american-national-bank-dallas.jpg" },
+  { "name": "Kiddie Academy", "slug": "kiddie-academy-dallas", "category": "Education", "categorySlug": "education", "city": "Dallas, TX", "image": "kiddie-academy-dallas.jpg" },
+  { "name": "GoodSurf Beach Club", "slug": "goodsurf-beach-club", "category": "Hospitality", "categorySlug": "hospitality", "city": "Fort Worth, TX", "image": "goodsurf-beach-club.jpg" },
+  { "name": "Indian Motorcycle Dallas", "slug": "indian-motorcycle-dallas", "category": "Automotive", "categorySlug": "automotive", "city": "Dallas, TX", "image": "indian-motorcycle-dallas.jpg" },
+  { "name": "Fort Worth Fire Station No. 43", "slug": "fort-worth-fire-station-43", "category": "Public Safety", "categorySlug": "public-safety", "city": "Fort Worth, TX", "image": "fort-worth-fire-station-43.jpg" },
+  { "name": "The Standard at Chisenhall", "slug": "standard-at-chisenhall", "category": "Commercial & Retail", "categorySlug": "retail", "city": "Fort Worth, TX", "image": "standard-at-chisenhall.jpg" },
+  { "name": "American National Bank & Trust", "slug": "american-national-bank-roanoke", "category": "Banking & Finance", "categorySlug": "banking", "city": "Roanoke, TX", "image": "american-national-bank-roanoke.jpg" },
+  { "name": "Hommel Elementary School", "slug": "hommel-elementary-school", "category": "Education", "categorySlug": "education", "city": "Crowley ISD, TX", "image": "hommel-elementary-school.jpg" },
+  { "name": "Penguin Patch Headquarters", "slug": "penguin-patch", "category": "Commercial & Retail", "categorySlug": "retail", "city": "DFW Metroplex", "image": "penguin-patch.jpg" },
+  { "name": "Pecan Valley Centers", "slug": "pecan-valley-centers", "category": "Healthcare & Community", "categorySlug": "healthcare", "city": "Granbury, TX", "image": "pecan-valley-centers.jpg" },
+  { "name": "701 Magnolia", "slug": "701-magnolia", "category": "Commercial & Retail", "categorySlug": "retail", "city": "Fort Worth, TX", "image": "701-magnolia.jpg" },
+  { "name": "Arlington Life Shelter", "slug": "arlington-life-shelter", "category": "Healthcare & Community", "categorySlug": "healthcare", "city": "Arlington, TX", "image": "arlington-life-shelter.jpg" }
+]

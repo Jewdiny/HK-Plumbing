@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- set core = ["/", "/services/", "/commercial/", "/new-construction/", "/projects/", "/contact/", "/locations/"] %}
+{%- for u in core %}
+  <url><loc>{{ site.url }}{{ u }}</loc><lastmod>{{ "" | buildDate }}</lastmod></url>
+{%- endfor %}
+{%- for s in services %}
+  <url><loc>{{ site.url }}/services/{{ s.slug }}/</loc><lastmod>{{ "" | buildDate }}</lastmod></url>
+{%- endfor %}
+{%- for c in cities %}
+  <url><loc>{{ site.url }}/locations/{{ c.slug }}/</loc><lastmod>{{ "" | buildDate }}</lastmod></url>
+{%- endfor %}
+</urlset>
